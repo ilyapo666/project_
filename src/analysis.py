@@ -29,3 +29,12 @@ def group_sum(rows: list[dict[str, str]], key_col: str, val_col: str) -> dict[st
 
 def top_category(totals: dict[str, float]) -> tuple[str, float]:
     return max(totals.items(), key=lambda item: item[1])
+
+def compare_two_groups(rows: list[dict[str, str]], group_col: str, val_col: str, first: str, second: str) -> tuple[float, float]:
+    totals = group_sum(rows, group_col, val_col)
+    return totals.get(first, 0.0), totals.get(second, 0.0)
+
+
+def mean_calories_per_minute(rows: list[dict[str, str]]) -> float:
+    rates = [float(row["calories"]) / float(row["duration_min"]) for row in rows if float(row["duration_min"]) > 0]
+    return sum(rates) / len(rates) if rates else 0.0
