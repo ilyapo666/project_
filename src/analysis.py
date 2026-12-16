@@ -38,3 +38,22 @@ def compare_two_groups(rows: list[dict[str, str]], group_col: str, val_col: str,
 def mean_calories_per_minute(rows: list[dict[str, str]]) -> float:
     rates = [float(row["calories"]) / float(row["duration_min"]) for row in rows if float(row["duration_min"]) > 0]
     return sum(rates) / len(rates) if rates else 0.0
+
+import numpy as np
+
+def run_numpy_block(rows: list[dict[str, str]]) -> dict[str, object]:
+    values = np.array([float(row["calories"]) for row in rows], dtype=float)
+    mean_val = float(values.mean())
+    max_val = float(values.max())
+    above_average = values[values > mean_val]
+
+    table = np.array([[float(row["duration_min"]), float(row["calories"])] for row in rows], dtype=float)
+
+    return {
+        "values_shape": values.shape,
+        "mean_val": mean_val,
+        "max_val": max_val,
+        "above_avg_count": len(above_average),
+        "table_shape": table.shape,
+        "table_slice": table[:3, :2],
+    }
